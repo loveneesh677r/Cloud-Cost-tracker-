@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cloud Cost Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">☁️</div>
+        <div>
+          <h1>Cloud Cost Tracker</h1>
+          <p class="muted">Track spend • Upload CSV • Budgets • Alerts</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="tab" id="tabRegister" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <div class="form">
+        <label>Email</label>
+        <input id="email" placeholder="you@company.com" />
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Min 6 characters" />
+
+        <!-- Register-only fields -->
+        <div id="registerFields" style="display:none;">
+          <label>Role</label>
+          <select id="role" onchange="onRoleChange()">
+            <option value="user" selected>User</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <div id="adminKeyWrap" style="display:none;">
+            <label>Admin Key</label>
+            <input id="admin_key" placeholder="Enter ADMIN_BOOTSTRAP_KEY" />
+            <p class="hint">Admin role requires valid admin key (from backend env).</p>
+          </div>
+        </div>
+
+        <div class="row gap">
+          <button class="btn primary" id="btnLogin" onclick="login()">Login</button>
+          <button class="btn" id="btnRegister" onclick="register()" style="display:none;">Create account</button>
+        </div>
+
+        <div id="msg" class="toast" style="display:none;"></div>
+      </div>
+
+      <p class="footer muted">Backend: FastAPI • DB: MongoDB • Deploy: Docker</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

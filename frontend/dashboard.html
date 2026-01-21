@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left">
+      <div class="logo small">☁️</div>
+      <div>
+        <h2>Dashboard</h2>
+        <p class="muted">Costs, Trends, Budgets & Alerts</p>
+      </div>
+    </div>
+
+    <div class="right">
+      <span class="pill" id="roleBadge">USER</span>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+  <!-- Upload section -->
+  <div class="card hero">
+    <div class="hero-head">
+      <div class="hero-left">
+        <h3>Upload CSV</h3>
+        <p class="muted">Headers: <code>service,date,amount,currency(optional)</code></p>
+      </div>
+
+      <div class="hero-right">
+        <input id="csvFile" class="file" type="file" accept=".csv" />
+        <button class="btn primary" onclick="uploadCSV()">Upload</button>
+      </div>
+    </div>
+
+    <div class="muted" id="csvMsg"></div>
+  </div>
+
+  <!-- TOP ROW (4 cards aligned) -->
+  <div class="top-grid">
+    <div class="card">
+      <h3>Add Cost</h3>
+
+      <label>Service</label>
+      <select id="service">
+        <option value="aws">AWS</option>
+        <option value="gcp">GCP</option>
+        <option value="azure">Azure</option>
+        <option value="databricks">Databricks</option>
+        <option value="snowflake">Snowflake</option>
+      </select>
+
+      <label>Date</label>
+      <input id="date" type="date" />
+
+      <label>Amount</label>
+      <input id="amount" type="number" step="0.01" placeholder="e.g. 123.45" />
+
+      <button class="btn primary" onclick="addCost()">Add</button>
+      <p id="addMsg" class="muted"></p>
+    </div>
+
+    <div class="card" id="budgetCard">
+      <h3>Set Monthly Budget <span class="pill">Admin</span></h3>
+
+      <label>Service</label>
+      <select id="b_service">
+        <option value="aws">AWS</option>
+        <option value="gcp">GCP</option>
+        <option value="azure">Azure</option>
+        <option value="databricks">Databricks</option>
+        <option value="snowflake">Snowflake</option>
+      </select>
+
+      <label>Month</label>
+      <input id="b_month" placeholder="YYYY-MM (e.g. 2026-01)" />
+
+      <label>Limit</label>
+      <input id="b_limit" type="number" step="0.01" placeholder="e.g. 500" />
+
+      <button class="btn primary" onclick="setBudget()">Save</button>
+      <p id="budgetMsg" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h3>Alerts</h3>
+
+      <label>Month</label>
+      <input id="a_month" placeholder="YYYY-MM (e.g. 2026-01)" />
+
+      <button class="btn" onclick="loadAlerts()">Check Alerts</button>
+
+      <div class="alerts">
+        <pre id="alertsBox">{}</pre>
+      </div>
+    </div>
+
+    <!-- optional 4th card (can be summary later) -->
+    <div class="card summary">
+      <h3>Quick Tips</h3>
+      <p class="muted">1) Upload CSV</p>
+      <p class="muted">2) Load Trend</p>
+      <p class="muted">3) Set Budget (Admin)</p>
+      <p class="muted">4) Check Alerts</p>
+    </div>
+  </div>
+
+  <!-- TREND FULL WIDTH -->
+  <div class="trend-row">
+    <div class="card trend-card">
+      <h3>Trend</h3>
+
+      <div class="trend-controls">
+        <div>
+          <label>Service</label>
+          <select id="t_service">
+            <option value="overall">Overall</option>
+            <option value="aws">AWS</option>
+            <option value="gcp">GCP</option>
+            <option value="azure">Azure</option>
+            <option value="databricks">Databricks</option>
+            <option value="snowflake">Snowflake</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Granularity</label>
+          <select id="granularity">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+
+        <div>
+          <label>From</label>
+          <input id="from" type="date" />
+        </div>
+
+        <div>
+          <label>To</label>
+          <input id="to" type="date" />
+        </div>
+
+        <div class="trend-btn">
+          <button class="btn primary" onclick="loadTrend()">Load Trend</button>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

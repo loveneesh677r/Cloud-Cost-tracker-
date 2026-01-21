@@ -1,0 +1,391 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------------- TOP BAR ---------------- */
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar .right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.logo.small {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+/* ---------------- CONTAINER ---------------- */
+
+.container {
+  max-width: 1260px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* ---------------- CARD ---------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* ---------------- FORM ELEMENTS ---------------- */
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+code {
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+.btn,
+button {
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn.primary {
+  background: var(--primary);
+  border: none;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #1d4ed8;
+}
+
+button:hover {
+  background: #f3f4f6;
+}
+
+/* ---------------- BADGE ---------------- */
+
+.pill {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+}
+
+/* ---------------- CSV HERO ---------------- */
+
+.hero {
+  border: 1px dashed var(--border);
+  margin-bottom: 16px;
+}
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 380px;
+}
+
+.file {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* ---------------- TOP GRID (4 CARDS) ---------------- */
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.top-grid .card {
+  min-height: 280px;
+}
+
+/* ---------------- TREND FULL WIDTH ---------------- */
+
+.trend-row {
+  margin-top: 16px;
+}
+
+.trend-card {
+  width: 100%;
+}
+
+.trend-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.trend-btn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------------- CHART ---------------- */
+
+.chart-wrap {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+/* ---------------- ALERTS ---------------- */
+
+.alerts pre {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: #111827;
+  color: #d1fae5;
+  font-size: 12px;
+  max-height: 190px;
+  overflow: auto;
+}
+
+/* ---------------- AUTH PAGE ---------------- */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.auth-card {
+  width: 420px;
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f3f4f6;
+  border-radius: var(--radius);
+  padding: 4px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  padding: 10px 0;
+  text-align: center;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tab.active {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Toast */
+.toast {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f3f4f6;
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 1100px) {
+  .top-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trend-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trend-btn {
+    justify-content: flex-start;
+  }
+
+  .hero-right {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* ---------------- AUTH PAGE ---------------- */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.auth-card {
+  width: 420px;
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* LOGIN / REGISTER TABS FIX */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f3f4f6;
+  border-radius: var(--radius);
+  padding: 4px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  padding: 10px 0;
+  text-align: center;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tab.active {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* AUTH FORM ALIGNMENT */
+.auth-card label {
+  margin-top: 12px;
+}
+
+.auth-card button {
+  margin-top: 14px;
+}
